@@ -1,0 +1,22 @@
+server:
+  port: 8443
+  ssl:
+    enabled: true
+    key-store: classpath:certs/server-keystore.p12
+    key-store-password: changeit
+    key-store-type: PKCS12
+    key-alias: server
+
+    trust-store: classpath:certs/server-truststore.p12
+    trust-store-password: changeit
+    trust-store-type: PKCS12
+
+    # Optional client cert so JWT-only clients can connect
+    client-auth: want
+
+spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          public-key-location: classpath:jwt/public.pem
